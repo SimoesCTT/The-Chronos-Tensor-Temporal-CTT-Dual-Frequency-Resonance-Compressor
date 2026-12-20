@@ -1,19 +1,24 @@
-from setuptools import setup, find_packages
+import os
+
+from setuptools import setup
+
+here = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(here, "README.md"), encoding="utf-8") as fh:
+    long_description = fh.read()
 
 setup(
     name="ctt-dual-frequency",
-    version="0.2.0",
+    version="0.3.0",
     author="Americo Simoes",
-    author_email="americo.simoes@example.com",  # Update with your real email
-    description="Physics-based AI compression: 33.27× ratio, 0.8408 correlation. ResNet-18 → 1.34MB.",
-    long_description=open("README.md").read() if __import__("os").path.exists("README.md") else "Physics-based wavefield compression for neural networks.",
+    description=(
+        "Correct 2-bit weight-tensor quantizer: per-group fitted scales, "
+        "Gaussian Lloyd-Max centroids, LZMA packing. NumPy only."
+    ),
+    long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/SimoesCTT/The-Chronos-Tensor-Temporal-CTT-Dual-Frequency-Resonance-Compressor",
-    py_modules=["dual_frequency_lzma"],  # Your main module file
-    install_requires=[
-        "torch",
-        "numpy",
-    ],
+    py_modules=["dual_frequency_lzma", "dual_frequency_hybrid_pipeline"],
+    install_requires=["numpy"],
     license="MIT",
     classifiers=[
         "Programming Language :: Python :: 3",
@@ -22,5 +27,5 @@ setup(
         "Intended Audience :: Science/Research",
         "Topic :: Scientific/Engineering :: Artificial Intelligence",
     ],
-    python_requires=">=3.7",
+    python_requires=">=3.8",
 )
