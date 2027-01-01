@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctt-dual-frequency"
+version = "0.4.0"
+description = "Honest low-bit weight-tensor compressor: fitted codebooks, Hadamard rotation, exact outliers, rANS entropy coding. NumPy only, with .npy/.npz/.safetensors CLI."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Americo Simoes" }]
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/SimoesCTT/The-Chronos-Tensor-Temporal-CTT-Dual-Frequency-Resonance-Compressor"
+
+[project.scripts]
+ctt-compress = "dual_frequency_lzma:main"
+
+[tool.setuptools]
+py-modules = ["dual_frequency_lzma", "dual_frequency_hybrid_pipeline"]
